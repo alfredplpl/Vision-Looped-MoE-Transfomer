@@ -1,0 +1,2 @@
+torch>=2.5
+Pillow>=9.1
