@@ -42,13 +42,12 @@ python predict.py ../VisualAtom_dataset/00327/vertex_0222_instance_0809.png --to
 
 ### Hugging Faceから30エポック目のモデルを取得してCPU推論
 
-モデルリポジトリは非公開です。読み取り権限があるHugging Faceアカウントでログインしてください。`hf` が未導入の場合は `python -m pip install -U huggingface_hub` で導入できます。[モデルリポジトリ](https://huggingface.co/alfredplpl/visualatom-looped-moe-100m)
+公開モデルリポジトリからログインなしでダウンロードできます。`hf` が未導入の場合は `python -m pip install -U huggingface_hub` で導入できます。[モデルリポジトリ](https://huggingface.co/alfredplpl/Vision-Looped-MoE-Transfomer-100M)
 
 このリポジトリのルートで次を実行すると、30エポック目のチェックポイント（約1.2 GB）を、アップロード時のリビジョンを指定してダウンロードできます。
 
 ```bash
-hf auth login
-hf download alfredplpl/visualatom-looped-moe-100m visualatom.pt \
+hf download alfredplpl/Vision-Looped-MoE-Transfomer-100M visualatom.pt \
   --type model \
   --revision 1d5233ad8e2acf9fd8f8fd437da360f557e89741 \
   --local-dir checkpoints/visualatom-100m-30ep
