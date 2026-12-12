@@ -44,12 +44,11 @@ python predict.py ../VisualAtom_dataset/00327/vertex_0222_instance_0809.png --to
 
 公開モデルリポジトリからログインなしでダウンロードできます。`hf` が未導入の場合は `python -m pip install -U huggingface_hub` で導入できます。[モデルリポジトリ](https://huggingface.co/alfredplpl/Vision-Looped-MoE-Transfomer-100M)
 
-このリポジトリのルートで次を実行すると、30エポック目のチェックポイント（約1.2 GB）を、アップロード時のリビジョンを指定してダウンロードできます。
+このリポジトリのルートで次を実行すると、30エポック目のCPU推論用ファイル（約399 MB）をダウンロードできます。
 
 ```bash
-hf download alfredplpl/Vision-Looped-MoE-Transfomer-100M visualatom.pt \
+hf download alfredplpl/Vision-Looped-MoE-Transfomer-100M visualatom-inference.pt \
   --type model \
-  --revision 1d5233ad8e2acf9fd8f8fd437da360f557e89741 \
   --local-dir checkpoints/visualatom-100m-30ep
 ```
 
@@ -57,13 +56,13 @@ hf download alfredplpl/Vision-Looped-MoE-Transfomer-100M visualatom.pt \
 
 ```bash
 python predict.py ../VisualAtom_dataset/00327/vertex_0222_instance_0809.png \
-  --checkpoint checkpoints/visualatom-100m-30ep/visualatom.pt \
+  --checkpoint checkpoints/visualatom-100m-30ep/visualatom-inference.pt \
   --threads 4 --top-k 5
 ```
 
 ## CPU推論の速度計測
 
-30エポック目のチェックポイントを使って、モデルの読み込み時間と1枚あたりの平均推論時間を別々に表示します。
+学習時のデータ分割設定が入ったローカルの30エポック目のチェックポイントを使い、モデルの読み込み時間と1枚あたりの平均推論時間を別々に表示します。
 
 ```bash
 python benchmark_cpu.py \
