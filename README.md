@@ -40,6 +40,28 @@ python predict.py ../VisualAtom_dataset/00327/vertex_0222_instance_0809.png --to
 
 各行にクラス名とsoftmax確率が表示されます。別のチェックポイントを使う場合は `--checkpoint` で指定します。
 
+### Hugging Faceから30エポック目のモデルを取得してCPU推論
+
+モデルリポジトリは非公開です。読み取り権限があるHugging Faceアカウントでログインしてください。`hf` が未導入の場合は `python -m pip install -U huggingface_hub` で導入できます。[モデルリポジトリ](https://huggingface.co/alfredplpl/visualatom-looped-moe-100m)
+
+このリポジトリのルートで次を実行すると、30エポック目のチェックポイント（約1.2 GB）を、アップロード時のリビジョンを指定してダウンロードできます。
+
+```bash
+hf auth login
+hf download alfredplpl/visualatom-looped-moe-100m visualatom.pt \
+  --type model \
+  --revision 1d5233ad8e2acf9fd8f8fd437da360f557e89741 \
+  --local-dir checkpoints/visualatom-100m-30ep
+```
+
+セットアップ後、取得したチェックポイントを指定してCPUで分類します。画像パスは手元の画像に置き換えられます。
+
+```bash
+python predict.py ../VisualAtom_dataset/00327/vertex_0222_instance_0809.png \
+  --checkpoint checkpoints/visualatom-100m-30ep/visualatom.pt \
+  --threads 4 --top-k 5
+```
+
 ## CPU推論の速度計測
 
 30エポック目のチェックポイントを使って、モデルの読み込み時間と1枚あたりの平均推論時間を別々に表示します。
